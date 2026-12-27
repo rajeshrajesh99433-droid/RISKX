@@ -1,0 +1,158 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences, notification thresholds, and onboarding status for RISKX",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "User email address" },
+        "darkTheme": { "type": "boolean", "description": "Dark theme preference" },
+        "defaultCurrency": { "type": "string", "description": "Default account currency code" },
+        "timezoneId": { "type": "string", "description": "Preferred IANA timezone ID" },
+        "dailyWarningPercent": { "type": "number", "description": "Warning threshold percent of daily loss limit" },
+        "overallWarningPercent": { "type": "number", "description": "Warning threshold percent of overall loss limit" },
+        "journalReminderEnabled": { "type": "boolean", "description": "Optional journal reminder toggle" },
+        "onboardingCompleted": { "type": "boolean", "description": "Whether onboarding has been completed" },
+        "demoSeeded": { "type": "boolean", "description": "Whether sample demo data was seeded" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "darkTheme", "defaultCurrency", "timezoneId", "dailyWarningPercent", "overallWarningPercent", "journalReminderEnabled", "onboardingCompleted", "demoSeeded", "createdAt", "updatedAt"]
+    },
+    "TradingAccount": {
+      "title": "TradingAccount",
+      "description": "Individual Personal, Demo, Funded, or Challenge trading account",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "brokerName": { "type": "string" },
+        "accountType": { "type": "string", "enum": ["PERSONAL", "DEMO", "FUNDED", "CHALLENGE"] },
+        "currency": { "type": "string" },
+        "startingBalance": { "type": "number" },
+        "currentBalance": { "type": "number" },
+        "currentEquity": { "type": "number" },
+        "usedMargin": { "type": "number" },
+        "openRiskAmount": { "type": "number" },
+        "leverage": { "type": "integer" },
+        "defaultRiskPercent": { "type": "number" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "brokerName", "accountType", "currency", "startingBalance", "currentBalance", "currentEquity", "usedMargin", "openRiskAmount", "leverage", "defaultRiskPercent", "demoData", "createdAt", "updatedAt"]
+    },
+    "InstrumentSpecification": {
+      "title": "InstrumentSpecification",
+      "description": "Custom broker instrument contract and tick specification",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "brokerName": { "type": "string" },
+        "symbol": { "type": "string" },
+        "displayName": { "type": "string" },
+        "assetClass": { "type": "string" },
+        "baseCurrency": { "type": "string" },
+        "quoteCurrency": { "type": "string" },
+        "contractSize": { "type": "number" },
+        "tickSize": { "type": "number" },
+        "tickValue": { "type": "number" },
+        "pipSize": { "type": "number" },
+        "minLot": { "type": "number" },
+        "maxLot": { "type": "number" },
+        "lotStep": { "type": "number" },
+        "marginMethod": { "type": "string" },
+        "fixedMarginPerLot": { "type": "number" },
+        "marginPercent": { "type": "number" },
+        "commissionPerLotRoundTurn": { "type": "number" },
+        "defaultSpreadPips": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "brokerName", "symbol", "displayName", "assetClass", "baseCurrency", "quoteCurrency", "contractSize", "tickSize", "tickValue", "pipSize", "minLot", "maxLot", "lotStep", "marginMethod", "fixedMarginPerLot", "marginPercent", "commissionPerLotRoundTurn", "defaultSpreadPips", "createdAt", "updatedAt"]
+    },
+    "TradeEntry": {
+      "title": "TradeEntry",
+      "description": "Recorded trading journal entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "accountId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "direction": { "type": "string", "enum": ["BUY", "SELL"] },
+        "entryPrice": { "type": "number" },
+        "stopLoss": { "type": "number" },
+        "takeProfit": { "type": "number" },
+        "exitPrice": { "type": "number" },
+        "lotSize": { "type": "number" },
+        "riskPercent": { "type": "number" },
+        "riskAmount": { "type": "number" },
+        "profitLoss": { "type": "number" },
+        "rrRatio": { "type": "number" },
+        "openedAtMillis": { "type": "integer" },
+        "closedAtMillis": { "type": "integer" },
+        "sessionName": { "type": "string" },
+        "strategy": { "type": "string" },
+        "notes": { "type": "string" },
+        "screenshotUri": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "accountId", "symbol", "direction", "entryPrice", "stopLoss", "takeProfit", "exitPrice", "lotSize", "riskPercent", "riskAmount", "profitLoss", "rrRatio", "openedAtMillis", "closedAtMillis", "sessionName", "strategy", "notes", "demoData", "createdAt", "updatedAt"]
+    },
+    "PropFirmChallenge": {
+      "title": "PropFirmChallenge",
+      "description": "Customizable prop firm challenge rule tracker",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "accountId": { "type": "string" },
+        "firmName": { "type": "string" },
+        "challengeType": { "type": "string" },
+        "startingBalance": { "type": "number" },
+        "profitTargetPercent": { "type": "number" },
+        "dailyLossLimitPercent": { "type": "number" },
+        "maxOverallLossPercent": { "type": "number" },
+        "minimumTradingDays": { "type": "integer" },
+        "resetTimeHourUtc": { "type": "integer" },
+        "timezoneId": { "type": "string" },
+        "drawdownMode": { "type": "string", "enum": ["STATIC", "TRAILING"] },
+        "drawdownBasis": { "type": "string", "enum": ["BALANCE", "EQUITY"] },
+        "currentBalance": { "type": "number" },
+        "currentEquity": { "type": "number" },
+        "dayStartBalance": { "type": "number" },
+        "highWaterMark": { "type": "number" },
+        "tradingDaysCompleted": { "type": "integer" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "accountId", "firmName", "challengeType", "startingBalance", "profitTargetPercent", "dailyLossLimitPercent", "maxOverallLossPercent", "minimumTradingDays", "resetTimeHourUtc", "timezoneId", "drawdownMode", "drawdownBasis", "currentBalance", "currentEquity", "dayStartBalance", "highWaterMark", "tradingDaysCompleted", "demoData", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile, settings, and onboarding preferences"
+    },
+    "/users/{userId}/trading_accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/TradingAccount" },
+      "description": "User trading accounts"
+    },
+    "/users/{userId}/instrument_specifications/{specId}": {
+      "schema": { "$ref": "#/entities/InstrumentSpecification" },
+      "description": "Custom broker instrument specifications"
+    },
+    "/users/{userId}/trades/{tradeId}": {
+      "schema": { "$ref": "#/entities/TradeEntry" },
+      "description": "User trading journal records"
+    },
+    "/users/{userId}/prop_firm_challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/PropFirmChallenge" },
+      "description": "User prop firm challenges and rule configurations"
+    }
+  }
+}

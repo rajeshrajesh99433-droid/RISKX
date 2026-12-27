@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">RISKX</string>
+    <string name="tagline">Trade Smart. Manage Risk.</string>
+    <string name="disclaimer_notice">RISKX is a calculation, journaling, and educational risk management platform. It does not place trades, connect to broker execution servers, or provide financial or investment advice.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_calculators">Calculators</string>
+    <string name="nav_journal">Journal</string>
+    <string name="nav_prop">Prop Firm</string>
+    <string name="nav_settings">Accounts</string>
+</resources>
